@@ -1,12 +1,12 @@
 # ---------- Estágio 1: instala as dependências ----------
-FROM python:3.12-slim AS builder
+FROM python:3.15-slim AS builder
 
 WORKDIR /build
 COPY requirements.txt .
 RUN pip install --no-cache-dir --require-hashes --only-binary=:all: --prefix=/install -r requirements.txt
 
 # ---------- Estágio 2: imagem final enxuta ----------
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 ARG APP_VERSION=dev
 ENV PYTHONDONTWRITEBYTECODE=1 \
